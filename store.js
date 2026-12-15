@@ -1,0 +1,10 @@
+const KEY='rhythm-island-v1';
+export const defaults={bpm:72,difficulty:'easy',sound:'drum',input:'pointer',metro:true,auto:true,visual:true,volume:.65,calibration:0,sensitivity:.07,record:false,skin:'normal'};
+export function load(){try{const raw=JSON.parse(localStorage.getItem(KEY)||'null');if(raw&&raw.version===1)return{...raw,settings:{...defaults,...raw.settings},records:Array.isArray(raw.records)?raw.records:[],works:Array.isArray(raw.works)?raw.works:[],best:raw.best||{},achievements:raw.achievements||[]};}catch{}return{version:1,settings:{...defaults},records:[],works:[],best:{},achievements:[]};}
+export function save(data){try{localStorage.setItem(KEY,JSON.stringify(data));return true;}catch{return false;}}
+export function reset(){localStorage.removeItem(KEY);}
+function db(){return new Promise((resolve,reject)=>{if(!window.indexedDB)return reject(new Error('当前浏览器不支持保存录音。'));const req=indexedDB.open('rhythm-island-audio',1);req.onupgradeneeded=()=>req.result.createObjectStore('clips');req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);});}
+export async function audioPut(id,blob){const d=await db();return new Promise((resolve,reject)=>{const tx=d.transaction('clips','readwrite');tx.objectStore('clips').put(blob,id);tx.oncomplete=()=>{d.close();resolve();};tx.onerror=()=>{d.close();reject(tx.error);};});}
+export async function audioGet(id){const d=await db();return new Promise((resolve,reject)=>{const tx=d.transaction('clips','readonly'),req=tx.objectStore('clips').get(id);req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);tx.oncomplete=()=>d.close();});}
+export async function audioClear(){const d=await db();return new Promise((resolve,reject)=>{const tx=d.transaction('clips','readwrite');tx.objectStore('clips').clear();tx.oncomplete=()=>{d.close();resolve();};tx.onerror=()=>reject(tx.error);});}
+export async function audioDelete(ids){const d=await db();return new Promise((resolve,reject)=>{const tx=d.transaction('clips','readwrite');ids.forEach(id=>tx.objectStore('clips').delete(id));tx.oncomplete=()=>{d.close();resolve();};tx.onerror=()=>reject(tx.error);});}
