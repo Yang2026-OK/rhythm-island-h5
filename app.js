@@ -1,5 +1,5 @@
 import {TPB,NOTES,CHAPTERS,LEVELS,MODES,DIFFICULTIES,rng,exercise,totalTicks,onsetEvents,fingerprint,choicesFor,scoreTaps,aggregate,lessonModes,notation,scoringWindow} from './engine.js';
-import {SoundEngine} from './audio.js';
+import {SoundEngine} from './audio.js?v=1.0.2';
 import {icon,starArt,sceneArt} from './art.js';
 import {load,save,defaults,reset,audioPut,audioGet,audioClear,audioDelete} from './store.js';
 const $=(s,root=document)=>root.querySelector(s);const $$=(s,root=document)=>[...root.querySelectorAll(s)];
