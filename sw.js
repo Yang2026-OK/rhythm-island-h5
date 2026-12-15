@@ -1,4 +1,4 @@
-const CACHE='rhythm-island-v1.0.1';
+const CACHE='rhythm-island-v1.0.2';
 const FILES=['./','./index.html','./styles.css','./app.js','./engine.js','./audio.js','./art.js','./store.js','./icon.svg','./manifest.webmanifest'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()));});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('rhythm-island-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
